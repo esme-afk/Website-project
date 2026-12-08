@@ -28,3 +28,6 @@ emit('mission.src.html', 'mission.build.html', 'mission.preview.html');
 emit('invest.src.html', 'invest.build.html', 'invest.preview.html');
 emit('community.src.html', 'community.build.html', 'community.preview.html');
 emit('team.src.html', 'team.build.html', 'team.preview.html');
+emit('property-riverside.src.html', 'property-riverside.build.html', 'property-riverside.preview.html');
+emit('property-carey.src.html', 'property-carey.build.html', 'property-carey.preview.html');
+emit('property-villa.src.html', 'property-villa.build.html', 'property-villa.preview.html');
