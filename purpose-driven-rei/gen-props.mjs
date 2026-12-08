@@ -9,9 +9,9 @@ const du = (f) => 'data:image/jpeg;base64,' + readFileSync(AS + f).toString('bas
 const LOGO = 'data:image/png;base64,' + readFileSync(AS + 'logo-cream.png').toString('base64');
 
 const PROPS = [
-  { slug: 'riverside', addr: '1574 Riverside Dr', loc: 'Barstow, CA 92311' },
-  { slug: 'carey',     addr: '83626 Carey Rd',    loc: 'Twentynine Palms, CA 92277' },
-  { slug: 'villa',     addr: '627 E Villa St',    loc: 'Pasadena, CA 91101' },
+  { slug: 'riverside', addr: '1574 Riverside Dr', loc: 'Barstow, CA 92311',           url: 'https://www.purposedrivenrei.com/1574-riverside-dr-barstow' },
+  { slug: 'carey',     addr: '83626 Carey Rd',    loc: 'Twentynine Palms, CA 92277',  url: 'https://www.purposedrivenrei.com/83626-carey-rd-twentynine-palms' },
+  { slug: 'villa',     addr: '627 E Villa St',    loc: 'Pasadena, CA 91101',          url: 'https://www.purposedrivenrei.com/627-e-villa-st-pasadena' },
 ];
 
 const NAV = `
@@ -145,7 +145,7 @@ function page(p) {
   const after  = du(p.slug + '-after.jpg');
   const others = PROPS.filter(o => o.slug !== p.slug);
   const moreCards = others.map(o => `
-      <a class="pd-card" href="/property-${o.slug}">
+      <a class="pd-card" href="${o.url}">
         <div class="pd-card__img" style="background-image:url(${du(o.slug + '-thumb.jpg')})"></div>
         <div class="pd-card__body"><h3>${o.addr}</h3><p>${o.loc}</p><span class="pd-card__cta">View Project <span class="ar">&rarr;</span></span></div>
       </a>`).join('');
