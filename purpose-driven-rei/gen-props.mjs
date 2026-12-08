@@ -5,7 +5,8 @@ const AS = SP + 'assets/';
 // Build a JPEG data URI straight from the downscaled source image (committed under assets/).
 const du = (f) => 'data:image/jpeg;base64,' + readFileSync(AS + f).toString('base64');
 
-const LOGO = 'https://files.leadconnectorhq.com/file/6ae3e3a487fa8ef7ee415ba5/652bd336-f9d0-498f-8b96-698b27af9065-2.png';
+// Cream-reversed logo (readable on the dark nav/footer), embedded as a PNG data URI.
+const LOGO = 'data:image/png;base64,' + readFileSync(AS + 'logo-cream.png').toString('base64');
 
 const PROPS = [
   { slug: 'riverside', addr: '1574 Riverside Dr', loc: 'Barstow, CA 92311' },
