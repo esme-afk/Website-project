@@ -18,10 +18,15 @@ fonts, all styles/scripts, real media on `assets.cdn.filesafe.space`.
   links here via "Meet the Full Team", and the "Team" nav item now points to
   `/team` on every page.
 - **`invest.html`** — the **Invest** page (GHL page slug `invest`).
-- **`community.html`** — the **Community** page (GHL page slug `community`). Embeds
-  three Instagram reels (via `instagram.com/embed.js`) and links the "Register"
-  buttons to `/register`. Instagram embeds and the register link only work on the
-  live site, not in the sandbox preview.
+- **`community.html`** — the **Community** page (GHL page slug `community`): an
+  evergreen "Stay Connected" community landing (hero, vision, event formats,
+  community-in-action photo grid, founder, who-it's-for, final CTA) with a
+  **Stay Connected modal that embeds the GHL signup form**
+  (`raisethebarcrm.com/widget/form/B1cBoTrEHpzsSL0Fhcrz` + `form_embed.js`).
+  Rebuilt in the site design system. Authored in `community.page.template.html`
+  (image + logo tokens) and assembled by `gen-community.mjs`, which embeds the
+  photos from `assets/comm-*.jpg`. The GHL form only loads on the live site, not
+  in the sandbox preview.
 - **`property-riverside.html`** / **`property-carey.html`** / **`property-villa.html`**
   — **property detail pages** (GHL page slugs `property-riverside`, `property-carey`,
   `property-villa`). Each has a draggable **before/after slider**, a project-details

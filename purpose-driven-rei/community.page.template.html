@@ -1,0 +1,497 @@
+<style>
+/* ============================================================================
+   THE COMMUNITY - rebuilt in the Purpose Driven REI site design system
+   (green/gold/cream, IvyPresto/Playfair + Manrope). Base system + nav + menu +
+   fonts come from the shared head spliced in at build time. Community-specific
+   components are scoped under .pdc. Images + logo are embedded (self-contained).
+   ============================================================================ */
+.pdc{
+  --cnavy:var(--green); --cnavy2:var(--green-2);
+  --cacc:var(--gold); --cacc2:var(--gold-2);
+  --cpaper:var(--stone-soft);
+  --cmuted:#6f6a5e;
+  --cline:rgba(18,60,53,.14); --clineSoft:rgba(18,60,53,.08);
+  color:var(--ink); font-family:var(--sans); line-height:1.6;
+}
+.pdc *,.pdc *::before,.pdc *::after{box-sizing:border-box}
+.pdc img{max-width:100%;display:block}
+.pdc h1,.pdc h2,.pdc h3,.pdc h4,.pdc p,.pdc ul,.pdc li{margin:0;padding:0}
+.pdc ul{list-style:none}
+
+/* mono-style eyebrow (Manrope, tracked) */
+.pdc .eb{display:inline-flex;align-items:center;gap:10px;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--cacc);font-weight:800}
+.pdc .eb::before{content:"";width:34px;height:1px;background:var(--cacc)}
+.pdc .eb.center::after{content:"";width:34px;height:1px;background:var(--cacc)}
+
+/* ---- HERO ---- */
+.pdc .pd-hero{position:relative;overflow:hidden;background:var(--cnavy);color:#fff;min-height:88vh;display:flex}
+.pdc .pd-hero-photo{position:absolute;inset:0;z-index:1}
+.pdc .pd-hero-photo img{width:100%;height:100%;object-fit:cover;object-position:center 42%}
+.pdc .pd-hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,16,14,.62) 0%,rgba(6,16,14,.5) 32%,rgba(6,16,14,.82) 74%,rgba(6,16,14,.96) 100%)}
+.pdc .pd-hero-inner{position:relative;z-index:2;width:100%;padding:clamp(110px,15vh,150px) 0 clamp(54px,7vh,86px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(30px,5vh,56px)}
+.pdc .pd-hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.pdc .pd-stamp{display:inline-flex;align-items:center;gap:11px;background:var(--cacc);color:var(--cnavy);padding:11px 18px;border-radius:100px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;box-shadow:0 14px 30px -10px rgba(199,167,106,.6)}
+.pdc .pd-stamp::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--cnavy);animation:pdcPulse 1.5s infinite}
+@keyframes pdcPulse{0%,100%{opacity:1}50%{opacity:.25}}
+.pdc .pd-hero-tag{text-align:right;font-size:12px;color:rgba(247,244,236,.68);letter-spacing:.1em;line-height:1.6;text-transform:uppercase}
+.pdc .pd-hero-tag strong{color:#fff;font-weight:700}
+.pdc .pd-hero-eyebrow{color:var(--cacc2);margin-bottom:20px}
+.pdc .pd-hero-eyebrow::before{background:var(--cacc2)}
+.pdc .pd-hero-h1{font-family:var(--serif);font-weight:800;font-size:clamp(44px,7vw,98px);line-height:1;letter-spacing:-.02em;color:#fff;text-shadow:0 4px 40px rgba(0,0,0,.3)}
+.pdc .pd-hero-h1 .tagline{display:block;font-style:italic;font-weight:700;font-size:.4em;color:var(--cacc2);margin-top:14px;line-height:1.08}
+.pdc .pd-hero-sub{margin-top:22px;font-size:clamp(17px,2vw,20px);line-height:1.55;color:rgba(247,244,236,.9);max-width:720px}
+.pdc .pd-hero-sub strong{color:#fff;font-weight:600}
+
+/* ticket */
+.pdc .pd-ticket{margin-top:clamp(28px,4vw,36px);background:var(--cream);color:var(--cnavy);border-radius:6px;padding:4px;position:relative;max-width:940px;box-shadow:0 34px 70px -24px rgba(0,0,0,.5)}
+.pdc .pd-ticket::before,.pdc .pd-ticket::after{content:"";position:absolute;top:50%;width:22px;height:22px;background:var(--cnavy);border-radius:50%;transform:translateY(-50%);z-index:3}
+.pdc .pd-ticket::before{left:-11px}.pdc .pd-ticket::after{right:-11px}
+.pdc .pd-ticket-in{background:var(--cream);padding:22px 30px;display:grid;grid-template-columns:1fr 1fr 1fr auto;gap:24px;align-items:center;border:2px dashed rgba(18,60,53,.22);border-radius:4px}
+.pdc .pd-ti .lbl{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--cmuted);font-weight:800;margin-bottom:5px}
+.pdc .pd-ti .val{font-family:var(--serif);font-weight:700;font-size:18px;line-height:1.2;color:var(--cnavy)}
+.pdc .pd-ti .val .small{display:block;font-family:var(--sans);font-weight:500;font-size:12px;color:var(--cmuted);margin-top:3px;letter-spacing:0;text-transform:none}
+.pdc .pd-hero-note{font-size:13px;color:rgba(247,244,236,.72);display:inline-flex;align-items:center;gap:8px;letter-spacing:.04em}
+.pdc .pd-hero-note .dot{color:var(--cacc2);font-weight:900}
+
+/* ---- section shells ---- */
+.pdc .pd-sec{padding:clamp(72px,10vw,120px) 0;position:relative;overflow:hidden}
+.pdc .pd-light{background:var(--cream)}
+.pdc .pd-paper{background:var(--stone-soft)}
+.pdc .pd-dark{background:var(--cnavy);color:#fff}
+.pdc .pd-head{text-align:center;max-width:820px;margin:0 auto clamp(44px,6vw,60px)}
+.pdc .pd-head .eb{margin-bottom:18px}
+.pdc .pd-h2{font-family:var(--serif);font-weight:800;font-size:clamp(36px,5vw,64px);line-height:1.02;letter-spacing:-.02em;color:var(--cnavy)}
+.pdc .pd-dark .pd-h2{color:#fff}
+.pdc .pd-h2 em{font-style:italic;color:var(--cacc)}
+.pdc .pd-dark .pd-h2 em{color:var(--cacc2)}
+.pdc .pd-head p{margin-top:18px;font-size:18px;line-height:1.6;color:var(--ink);opacity:.82}
+.pdc .pd-dark .pd-head p{color:rgba(247,244,236,.82);opacity:1}
+
+/* ---- VISION ---- */
+.pdc .pd-vision-in{display:grid;grid-template-columns:1fr 360px;gap:clamp(44px,6vw,80px);align-items:center}
+.pdc .pd-vision h2{font-family:var(--serif);font-weight:800;font-size:clamp(34px,5vw,60px);line-height:1.03;letter-spacing:-.02em;color:var(--cnavy);margin-top:18px}
+.pdc .pd-vision h2 em{font-style:italic;color:var(--cacc);position:relative}
+.pdc .pd-vision h2 em::before{content:"";position:absolute;left:-3px;right:-3px;bottom:7%;height:11px;background:rgba(199,167,106,.3);z-index:-1;border-radius:3px;transform:skewX(-10deg)}
+.pdc .pd-vision p{margin-top:22px;font-size:18px;line-height:1.65;color:#4a524d;max-width:640px}
+.pdc .pd-vision p strong{color:var(--cnavy);font-weight:600}
+.pdc .pd-vision p+p{margin-top:14px}
+.pdc .pd-sig{margin-top:30px;display:inline-flex;align-items:center;gap:15px;padding:12px 24px 12px 12px;background:rgba(18,60,53,.04);border-radius:100px;border:1px solid var(--clineSoft)}
+.pdc .pd-sig img{width:48px;height:48px;border-radius:50%;object-fit:cover;object-position:center 18%;border:2px solid var(--cacc)}
+.pdc .pd-sig .l{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:var(--cmuted);font-weight:800}
+.pdc .pd-sig .n{font-family:var(--serif);font-weight:700;color:var(--cnavy);font-size:17px;margin-top:2px;font-style:italic}
+.pdc .pd-polaroid{position:relative;background:#fff;padding:16px;box-shadow:0 34px 66px -24px rgba(18,60,53,.4);transform:rotate(2.2deg);transition:transform .45s var(--ease)}
+.pdc .pd-polaroid:hover{transform:rotate(0)}
+.pdc .pd-polaroid::before{content:"";position:absolute;top:-13px;left:50%;transform:translateX(-50%) rotate(-2deg);width:108px;height:26px;background:rgba(199,167,106,.5);box-shadow:0 2px 4px rgba(0,0,0,.1);z-index:3}
+.pdc .pd-polaroid-img{aspect-ratio:4/5;overflow:hidden;background:var(--cpaper)}
+.pdc .pd-polaroid-img img{width:100%;height:100%;object-fit:cover;object-position:center 18%}
+
+/* ---- EVENTS ---- */
+.pdc .pd-grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.pdc .pd-event{background:#fff;padding:36px 32px;position:relative;border:1px solid var(--clineSoft);transition:transform .3s var(--ease),box-shadow .3s,border-color .3s;display:flex;flex-direction:column;border-radius:4px;overflow:hidden}
+.pdc .pd-event::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:var(--cacc)}
+.pdc .pd-event:hover{transform:translateY(-6px);box-shadow:0 30px 60px -28px rgba(18,60,53,.3);border-color:rgba(199,167,106,.45)}
+.pdc .pd-event-ic{width:62px;height:62px;display:flex;align-items:center;justify-content:center;background:rgba(199,167,106,.14);color:var(--cacc);border-radius:6px;margin-bottom:22px}
+.pdc .pd-event-ic svg{width:27px;height:27px}
+.pdc .pd-event-type{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--cmuted);font-weight:800;margin-bottom:8px}
+.pdc .pd-event h3{font-family:var(--serif);font-weight:700;font-size:25px;color:var(--cnavy);line-height:1.15;letter-spacing:-.01em;margin-bottom:12px}
+.pdc .pd-event h3 em{font-style:italic;color:var(--cacc)}
+.pdc .pd-event p{font-size:16px;line-height:1.65;color:#4a524d;flex:1}
+.pdc .pd-event-fmt{margin-top:20px;padding-top:16px;border-top:1px dashed var(--clineSoft);display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--cacc);font-weight:800}
+.pdc .pd-event-fmt::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--cacc)}
+.pdc .pd-cta-row{margin-top:clamp(40px,5vw,56px);text-align:center}
+
+/* ---- COMMUNITY IN ACTION ---- */
+.pdc .pd-grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.pdc .pd-tile{position:relative;overflow:hidden;aspect-ratio:4/3;background:var(--cpaper);box-shadow:0 26px 50px -24px rgba(18,60,53,.3);transition:transform .4s var(--ease),box-shadow .4s;border-radius:4px}
+.pdc .pd-tile:nth-child(1){transform:rotate(-.8deg)}
+.pdc .pd-tile:nth-child(2){transform:rotate(.6deg)}
+.pdc .pd-tile:nth-child(3){transform:rotate(.8deg)}
+.pdc .pd-tile:nth-child(4){transform:rotate(-.6deg)}
+.pdc .pd-tile:hover{transform:rotate(0) scale(1.02);box-shadow:0 34px 66px -22px rgba(18,60,53,.45);z-index:2}
+.pdc .pd-tile img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.pdc .pd-tile:hover img{transform:scale(1.05)}
+.pdc .pd-tile::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 58%,rgba(6,16,14,.4) 100%)}
+.pdc .pd-tile-tag{position:absolute;top:18px;left:18px;background:rgba(247,244,236,.95);color:var(--cnavy);padding:8px 14px;font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border-radius:100px;z-index:2;backdrop-filter:blur(6px)}
+.pdc .pd-sticker-wrap{margin-top:40px;text-align:center}
+.pdc .pd-sticker{display:inline-flex;align-items:center;gap:12px;background:var(--cacc);color:var(--cnavy);padding:16px 30px;border-radius:100px;font-family:var(--serif);font-style:italic;font-weight:700;font-size:clamp(18px,2.4vw,23px);box-shadow:0 16px 32px -10px rgba(199,167,106,.55);letter-spacing:-.01em}
+.pdc .pd-sticker::before,.pdc .pd-sticker::after{content:"";width:6px;height:6px;border-radius:50%;background:var(--cnavy)}
+
+/* ---- FOUNDER ---- */
+.pdc .pd-founder::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 0% 100%,rgba(199,167,106,.16) 0%,transparent 55%),radial-gradient(ellipse at 100% 0%,rgba(199,167,106,.08) 0%,transparent 50%);pointer-events:none}
+.pdc .pd-founder-in{position:relative;z-index:1;display:grid;grid-template-columns:420px 1fr;gap:clamp(40px,5vw,60px);align-items:center}
+.pdc .pd-founder-photo{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--green-2);border-radius:4px}
+.pdc .pd-founder-photo img{width:100%;height:100%;object-fit:cover;object-position:center 18%;transition:transform .6s var(--ease)}
+.pdc .pd-founder-photo:hover img{transform:scale(1.03)}
+.pdc .pd-founder-tag{position:absolute;top:18px;left:18px;background:var(--cacc);color:var(--cnavy);padding:8px 14px;font-weight:800;font-size:11px;letter-spacing:.16em;text-transform:uppercase;border-radius:100px;z-index:2}
+.pdc .pd-founder-body .role{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--cacc2);font-weight:800;margin-bottom:14px}
+.pdc .pd-founder-body h2{font-family:var(--serif);font-weight:800;font-size:clamp(36px,5vw,58px);line-height:1;letter-spacing:-.02em;color:#fff}
+.pdc .pd-founder-body h2 em{font-style:italic;color:var(--cacc2)}
+.pdc .pd-founder-body p{margin-top:20px;font-size:17px;line-height:1.7;color:rgba(247,244,236,.8)}
+.pdc .pd-founder-body p strong{color:var(--cacc2);font-weight:600}
+.pdc .pd-founder-body p+p{margin-top:13px}
+.pdc .pd-stats{margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;padding-top:28px;border-top:1px solid rgba(255,255,255,.16)}
+.pdc .pd-stats .n{font-family:var(--serif);font-weight:800;font-size:clamp(30px,3.6vw,38px);color:#fff;line-height:1;letter-spacing:-.01em}
+.pdc .pd-stats .n em{color:var(--cacc2);font-style:normal}
+.pdc .pd-stats .l{font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:rgba(247,244,236,.58);font-weight:800;margin-top:8px;line-height:1.4}
+
+/* ---- WHO'S THIS FOR ---- */
+.pdc .pd-belong{background:var(--cream)}
+.pdc .pd-belong-list{display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:1040px;margin:0 auto clamp(40px,5vw,48px)}
+.pdc .pd-belong-item{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:flex-start;padding:26px 28px;background:#fff;border-left:4px solid var(--cacc);border-radius:0 4px 4px 0;transition:transform .25s var(--ease),box-shadow .25s}
+.pdc .pd-belong-item:hover{transform:translateY(-4px);box-shadow:0 20px 42px -22px rgba(18,60,53,.28)}
+.pdc .pd-belong-num{font-family:var(--serif);font-weight:800;font-size:40px;line-height:1;color:var(--cacc);letter-spacing:-.02em}
+.pdc .pd-belong-item p{font-size:16px;line-height:1.55;color:#4a524d;padding-top:4px}
+.pdc .pd-belong-item p strong{color:var(--cnavy);font-weight:700}
+
+/* ---- FINAL CTA ---- */
+.pdc .pd-final{position:relative;padding:clamp(90px,13vw,140px) 0;text-align:center;overflow:hidden;background:var(--cnavy);color:#fff}
+.pdc .pd-final-bg{position:absolute;inset:0;z-index:0}
+.pdc .pd-final-bg img{width:100%;height:100%;object-fit:cover;opacity:.26}
+.pdc .pd-final-bg::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(6,16,14,.55) 0%,rgba(6,16,14,.95) 82%)}
+.pdc .pd-final-in{position:relative;z-index:2;max-width:900px;margin:0 auto}
+.pdc .pd-final .eb{color:var(--cacc);justify-content:center;margin-bottom:22px}
+.pdc .pd-final .eb::before,.pdc .pd-final .eb::after{content:"";width:40px;height:1px;background:var(--cacc)}
+.pdc .pd-final h2{font-family:var(--serif);font-weight:800;font-size:clamp(42px,6.5vw,80px);line-height:1;letter-spacing:-.02em;color:#fff}
+.pdc .pd-final h2 em{font-style:italic;color:var(--cacc2)}
+.pdc .pd-final .sub{margin-top:20px;font-size:19px;color:rgba(247,244,236,.82);line-height:1.6}
+.pdc .pd-final-ticket{margin-top:40px;background:var(--cream);color:var(--cnavy);padding:4px;position:relative;display:inline-block;box-shadow:0 40px 80px -24px rgba(0,0,0,.55)}
+.pdc .pd-final-ticket::before,.pdc .pd-final-ticket::after{content:"";position:absolute;top:50%;width:22px;height:22px;background:var(--cnavy);border-radius:50%;transform:translateY(-50%);z-index:3}
+.pdc .pd-final-ticket::before{left:-11px}.pdc .pd-final-ticket::after{right:-11px}
+.pdc .pd-final-ticket-in{padding:24px 38px;display:flex;align-items:center;gap:38px;border:2px dashed rgba(18,60,53,.22);flex-wrap:wrap;justify-content:center}
+.pdc .pd-fti .l{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--cmuted);font-weight:800;margin-bottom:5px}
+.pdc .pd-fti .v{font-family:var(--serif);font-weight:700;color:var(--cnavy);font-size:17px;line-height:1.2}
+.pdc .pd-final-foot{margin-top:18px;font-size:13px;color:rgba(247,244,236,.65);letter-spacing:.04em}
+.pdc .pd-final-foot .dot{color:var(--cacc2);font-weight:900}
+
+/* ---- MODAL ---- */
+.pd-modal{position:fixed;inset:0;background:rgba(6,16,14,.78);backdrop-filter:blur(6px);z-index:2147483646;display:none;align-items:center;justify-content:center;padding:20px;animation:pdcFade .25s ease}
+.pd-modal.active{display:flex}
+@keyframes pdcFade{from{opacity:0}to{opacity:1}}
+.pd-modal-card{background:var(--cream);border-radius:6px;max-width:580px;width:100%;padding:42px 36px 26px;position:relative;box-shadow:0 44px 90px -24px rgba(0,0,0,.55);animation:pdcSlide .3s ease;max-height:92vh;overflow-y:auto;border-top:6px solid var(--gold);font-family:var(--sans)}
+@keyframes pdcSlide{from{transform:translateY(20px);opacity:0}to{transform:translateY(0);opacity:1}}
+.pd-modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:50%;background:var(--green);color:#fff;border:none;cursor:pointer;font-size:18px;display:flex;align-items:center;justify-content:center;transition:transform .2s ease}
+.pd-modal-close:hover{transform:rotate(90deg)}
+.pd-modal .meye{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:800;margin-bottom:10px}
+.pd-modal h3{font-family:var(--serif);font-weight:800;font-size:30px;color:var(--green);line-height:1.1;letter-spacing:-.01em;margin:0}
+.pd-modal p{margin-top:10px;color:#4a524d;font-size:15px}
+.pd-modal p strong{color:var(--green);font-weight:700}
+.pd-form-embed{margin-top:20px;width:100%;border-radius:4px;overflow:hidden}
+.pd-form-embed iframe{width:100%!important;min-height:1153px;height:1153px;border:none!important;background:transparent;display:block}
+.pd-modal-foot{margin-top:14px;text-align:center;font-size:12px;color:var(--cmuted);letter-spacing:.04em}
+.pd-modal-foot span{color:var(--gold);font-weight:800}
+
+/* ---- responsive ---- */
+@media(max-width:900px){
+  .pdc .pd-ticket-in{grid-template-columns:1fr 1fr;gap:18px}
+  .pdc .pd-ticket-in .btn{grid-column:span 2;justify-content:center}
+  .pdc .pd-vision-in,.pdc .pd-founder-in,.pdc .pd-belong-list,.pdc .pd-grid3,.pdc .pd-grid2{grid-template-columns:1fr;gap:28px}
+  .pdc .pd-polaroid{max-width:320px;margin:0 auto}
+  .pdc .pd-stats{grid-template-columns:1fr 1fr 1fr;gap:14px}
+  .pdc .pd-tile{transform:none!important}
+  .pdc .pd-hero-tag{display:none}
+}
+</style>
+
+<div class="pdrei">
+
+<!-- CSS-only menu state -->
+<input type="checkbox" id="pdrei-navtoggle" class="pdrei-navtoggle" aria-hidden="true" tabindex="-1">
+
+<!-- ================= NAV ================= -->
+<header class="nav" id="nav">
+  <div class="wrap nav__in">
+    <a href="/" class="nav__logo" aria-label="Purpose Driven REI home">
+      <img src="__LOGO__" alt="Purpose Driven REI" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'">
+      <span class="mark" style="display:none">Purpose&nbsp;Driven&nbsp;REI</span>
+    </a>
+    <nav class="nav__links" aria-label="Primary">
+      <a class="nav__link" href="/#mission">Mission</a>
+      <a class="nav__link" href="/team">Team</a>
+      <a class="nav__link" href="/invest">Invest</a>
+      <a class="nav__link" href="/#portfolio">Portfolio</a>
+      <a class="nav__link" href="#community-top">Community</a>
+    </nav>
+    <div class="nav__right">
+      <a href="#stay" class="btn nav__cta" data-pd-open>Stay Connected <span class="ar">&rarr;</span></a>
+      <label class="pdrei-burger" for="pdrei-navtoggle" role="button" aria-label="Open menu" tabindex="0"><span></span><span></span><span></span></label>
+    </div>
+  </div>
+</header>
+
+<!-- ================= OVERLAY MENU ================= -->
+<div class="pdrei-menu" id="pdrei-menu">
+  <label class="pdrei-menu__close" for="pdrei-navtoggle" role="button" aria-label="Close menu" tabindex="0">&times;</label>
+  <nav class="wrap" aria-label="Full menu" style="display:flex;flex-direction:column">
+    <a class="pdrei-menu__link" href="/#mission"><span class="idx">01</span> Our Mission</a>
+    <a class="pdrei-menu__link" href="/team"><span class="idx">02</span> Our Team</a>
+    <a class="pdrei-menu__link" href="/invest"><span class="idx">03</span> Invest</a>
+    <a class="pdrei-menu__link" href="/#portfolio"><span class="idx">04</span> Portfolio</a>
+    <a class="pdrei-menu__link" href="#community-top"><span class="idx">05</span> Community</a>
+    <a class="pdrei-menu__link" href="#stay" data-pd-open><span class="idx">06</span> Stay Connected</a>
+    <div class="pdrei-menu__foot"><span>info@purposedrivenrei.com</span><span>+1 909-345-2383</span><span>Southern California</span></div>
+  </nav>
+</div>
+
+<div class="pdc" id="community-top">
+
+  <!-- ================= HERO ================= -->
+  <section class="pd-hero">
+    <div class="pd-hero-photo"><img src="__COMM_BACKDROP__" alt="The Purpose Driven REI community"></div>
+    <div class="wrap pd-hero-inner">
+      <div class="pd-hero-top">
+        <div class="pd-stamp">The PDREI Community</div>
+        <div class="pd-hero-tag"><strong>Southern California</strong><br>Investors + Agents + Partners</div>
+      </div>
+      <div>
+        <span class="eb pd-hero-eyebrow">Purpose Driven REI &bull; The Community</span>
+        <h1 class="pd-hero-h1">Real estate is better<span class="tagline">with the right people.</span></h1>
+        <p class="pd-hero-sub">Purpose Driven REI is more than deals. It is a growing community of <strong>investors, agents, and partners</strong> who learn together, network together, and win together, led by someone who shows up and does the work in public.</p>
+        <div class="pd-ticket">
+          <div class="pd-ticket-in">
+            <div class="pd-ti"><div class="lbl">The Community</div><div class="val">SoCal Network<span class="small">Growing every month</span></div></div>
+            <div class="pd-ti"><div class="lbl">The Events</div><div class="val">Zooms + Meetups<span class="small">Networking &amp; live</span></div></div>
+            <div class="pd-ti"><div class="lbl">Led By</div><div class="val">Ricardo Carrillo<span class="small">Founder &amp; operator</span></div></div>
+            <a href="#stay" class="btn" data-pd-open>Stay Connected <span class="ar">&rarr;</span></a>
+          </div>
+        </div>
+        <div class="pd-hero-note" style="margin-top:20px"><span class="dot">&bull;</span> Be first to know about every upcoming event.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THE VISION ================= -->
+  <section class="pd-sec pd-light">
+    <div class="wrap pd-vision pd-vision-in">
+      <div>
+        <span class="eb">The Vision</span>
+        <h2>More than deals. <em>A real community.</em></h2>
+        <p>Real estate is a people business. The best deals get done in rooms full of the right people. The best strategies get shared between operators who trust each other. The best partnerships get built where everyone shows up and does the work.</p>
+        <p><strong>That is what Purpose Driven REI is.</strong> A growing network of investors, agents, and partners across Southern California, learning together, networking together, and winning together, on real projects with real numbers.</p>
+        <p>Zooms, live property meetups, networking events, roundtables. Different rooms, same community. Sign up once, and you will know when the next one drops.</p>
+        <div class="pd-sig">
+          <img src="__COMM_RICARDO__" alt="Ricardo Carrillo">
+          <div><div class="l">Founder, PDREI</div><div class="n">Ricardo Carrillo</div></div>
+        </div>
+      </div>
+      <div class="pd-polaroid">
+        <div class="pd-polaroid-img"><img src="__COMM_RICARDO__" alt="Ricardo Carrillo, Purpose Driven REI"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= THE EVENTS ================= -->
+  <section class="pd-sec pd-paper">
+    <div class="wrap">
+      <div class="pd-head">
+        <span class="eb center">The Rooms We Meet In</span>
+        <h2 class="pd-h2">Different formats. <em>Same community.</em></h2>
+        <p>Every month brings new ways to connect, learn, and do deals with the community.</p>
+      </div>
+      <div class="pd-grid3">
+        <div class="pd-event">
+          <div class="pd-event-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="m22 8-6 4 6 4V8Z"/></svg></div>
+          <div class="pd-event-type">Format 01</div>
+          <h3>Zoom <em>events.</em></h3>
+          <p>Virtual sessions on deal strategy, market breakdowns, and live Q&amp;A. Join from anywhere. Learn from operators sharing what is working right now in the SoCal market.</p>
+          <div class="pd-event-fmt">Virtual &bull; Live</div>
+        </div>
+        <div class="pd-event">
+          <div class="pd-event-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+          <div class="pd-event-type">Format 02</div>
+          <h3>Live property <em>meetups.</em></h3>
+          <p>On-site at active Fix &amp; Flip properties. Walk the deal, see the numbers, meet the operators actually working the project. Real houses, real breakdowns, real time.</p>
+          <div class="pd-event-fmt">On-Site &bull; In-Person</div>
+        </div>
+        <div class="pd-event">
+          <div class="pd-event-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div class="pd-event-type">Format 03</div>
+          <h3>Networking <em>events.</em></h3>
+          <p>Community mixers, roundtables, and connection nights. Meet the investors funding deals, the agents finding them, and the partners building them. This is where partnerships start.</p>
+          <div class="pd-event-fmt">In-Person &bull; Mixers</div>
+        </div>
+      </div>
+      <div class="pd-cta-row"><a href="#stay" class="btn" data-pd-open>Stay Connected <span class="ar">&rarr;</span></a></div>
+    </div>
+  </section>
+
+  <!-- ================= COMMUNITY IN ACTION ================= -->
+  <section class="pd-sec pd-light">
+    <div class="wrap">
+      <div class="pd-head">
+        <span class="eb center">See It in Action</span>
+        <h2 class="pd-h2">This is what the <em>community looks like.</em></h2>
+        <p>Real people. Real events. Real moments from the PDREI community across Southern California.</p>
+      </div>
+      <div class="pd-grid2">
+        <div class="pd-tile"><div class="pd-tile-tag">Community</div><img src="__COMM_C1__" alt="PDREI community moment"></div>
+        <div class="pd-tile"><div class="pd-tile-tag">Live Event</div><img src="__COMM_C2__" alt="PDREI live event"></div>
+        <div class="pd-tile"><div class="pd-tile-tag">Networking</div><img src="__COMM_C4__" alt="PDREI networking event"></div>
+        <div class="pd-tile"><div class="pd-tile-tag">The Room</div><img src="__COMM_BACKDROP__" alt="PDREI community gathering"></div>
+      </div>
+      <div class="pd-sticker-wrap"><div class="pd-sticker">Learn. Network. Win. Together.</div></div>
+    </div>
+  </section>
+
+  <!-- ================= THE FOUNDER ================= -->
+  <section class="pd-sec pd-dark pd-founder">
+    <div class="wrap pd-founder-in">
+      <div class="pd-founder-photo">
+        <div class="pd-founder-tag">The Founder</div>
+        <img src="__COMM_RICARDO__" alt="Ricardo Carrillo, Founder, Purpose Driven REI">
+      </div>
+      <div class="pd-founder-body">
+        <div class="role">Founder &bull; Flipper &bull; Mentor</div>
+        <h2>Ricardo <em>Carrillo.</em></h2>
+        <p>Two decades in Southern California real estate. Hundreds of flips closed. Thousands of homes transacted. <strong>Ricardo built PDREI as the community he wished existed when he was starting out</strong>, a room where real numbers get shared, real deals get opened up, and real relationships actually move projects forward.</p>
+        <p>He is the one who shows up. On-site at properties. In the Zoom rooms. At the networking events. Doing the work in public, sharing what is working, and building the network with the people showing up to build it with him.</p>
+        <div class="pd-stats">
+          <div><div class="n"><em>20+</em></div><div class="l">Years<br>in SoCal RE</div></div>
+          <div><div class="n"><em>300+</em></div><div class="l">Fix &amp; Flip<br>projects closed</div></div>
+          <div><div class="n"><em>1,500+</em></div><div class="l">Homes<br>transacted</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= WHO'S THIS FOR ================= -->
+  <section class="pd-sec pd-belong">
+    <div class="wrap">
+      <div class="pd-head">
+        <span class="eb center">Who's This For</span>
+        <h2 class="pd-h2">If you want to win in real estate, <em>you belong here.</em></h2>
+      </div>
+      <ul class="pd-belong-list">
+        <li class="pd-belong-item"><div class="pd-belong-num">01</div><p>You have <strong>money and want to invest</strong> in real estate, without dealing with the day-to-day headaches.</p></li>
+        <li class="pd-belong-item"><div class="pd-belong-num">02</div><p>You are new and want to <strong>learn how to fix &amp; flip homes the right way</strong> from the start.</p></li>
+        <li class="pd-belong-item"><div class="pd-belong-num">03</div><p>You are looking to <strong>build real wealth</strong> and stop guessing your next move.</p></li>
+        <li class="pd-belong-item"><div class="pd-belong-num">04</div><p>You want to <strong>find deals, connect with the right people</strong>, and get paid through opportunities.</p></li>
+      </ul>
+      <div style="text-align:center"><a href="#stay" class="btn" data-pd-open>Stay Connected <span class="ar">&rarr;</span></a></div>
+    </div>
+  </section>
+
+  <!-- ================= FINAL CTA ================= -->
+  <section class="pd-final">
+    <div class="pd-final-bg"><img src="__COMM_C4__" alt=""></div>
+    <div class="wrap pd-final-in">
+      <span class="eb">One Community &bull; Every Event</span>
+      <h2>Stay connected.<br><em>Be first to know.</em></h2>
+      <p class="sub">Get notified when the next Zoom, live meetup, or networking event drops.</p>
+      <div class="pd-final-ticket">
+        <div class="pd-final-ticket-in">
+          <div class="pd-fti"><div class="l">The Community</div><div class="v">Investors +<br>Agents + Partners</div></div>
+          <div class="pd-fti"><div class="l">The Events</div><div class="v">Zooms + Meetups<br>+ Networking</div></div>
+          <div class="pd-fti"><div class="l">The Access</div><div class="v">First to Know<br>Every Time</div></div>
+        </div>
+      </div>
+      <div style="margin-top:38px"><a href="#stay" class="btn" data-pd-open style="font-size:15px;padding:20px 38px">Yes, Keep Me Connected <span class="ar">&rarr;</span></a></div>
+      <div class="pd-final-foot"><span class="dot">&bull;</span> Unsubscribe anytime &bull; Only when it matters</div>
+    </div>
+  </section>
+
+</div>
+
+<!-- ================= FOOTER ================= -->
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="footer__grid">
+      <div>
+        <div class="footer__logo"><img src="__LOGO__" alt="Purpose Driven REI" onerror="this.style.display='none';this.nextElementSibling.style.display='inline'"><span class="mark" style="display:none">Purpose Driven REI</span></div>
+        <p>A growing community of investors, agents, and partners across Southern California, learning, networking, and winning together.</p>
+        <div class="socials" style="margin-top:24px">
+          <a class="social" href="https://www.instagram.com/pdreinv_/" target="_blank" rel="noopener" style="padding:12px 18px"><svg viewBox="0 0 24 24"><path d="M12 2.2c3.2 0 3.6 0 4.9.07 1.17.05 1.8.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.86s0 3.6-.07 4.86c-.05 1.17-.25 1.8-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.86.07s-3.6 0-4.86-.07c-1.17-.05-1.8-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.2 15.6 2.2 15.2 2.2 12s0-3.6.07-4.86c.05-1.17.25-1.8.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.4 2.2 8.8 2.2 12 2.2Zm0 4.86A4.94 4.94 0 1 1 7.06 12 4.94 4.94 0 0 1 12 7.06Zm0 8.14A3.2 3.2 0 1 0 8.8 12 3.2 3.2 0 0 0 12 15.2Zm5.14-8.34a1.15 1.15 0 1 1-1.15-1.15 1.15 1.15 0 0 1 1.15 1.15Z"/></svg><b>Instagram</b></a>
+          <a class="social" href="https://www.facebook.com/ricardo.realtor909/" target="_blank" rel="noopener" style="padding:12px 18px" aria-label="Facebook"><svg viewBox="0 0 24 24"><path d="M13.5 21v-8h2.7l.4-3.1h-3.1V7.9c0-.9.25-1.5 1.55-1.5H17V3.6c-.3-.04-1.3-.13-2.47-.13-2.44 0-4.11 1.49-4.11 4.23v2.36H7.7V13h2.72v8Z"/></svg><b>Facebook</b></a>
+        </div>
+      </div>
+      <div>
+        <h4>Explore</h4>
+        <ul>
+          <li><a class="f-link" href="/#mission">Our Mission</a></li>
+          <li><a class="f-link" href="/team">Our Team</a></li>
+          <li><a class="f-link" href="/invest">Invest</a></li>
+          <li><a class="f-link" href="/#portfolio">Portfolio</a></li>
+          <li><a class="f-link" href="/community">Community</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <ul>
+          <li><a class="f-link" href="mailto:info@purposedrivenrei.com">info@purposedrivenrei.com</a></li>
+          <li><a class="f-link" href="tel:+19093452383">+1 909-345-2383</a></li>
+          <li><a class="f-link" href="https://www.google.com/maps/search/?api=1&query=4795+Holt+Blvd+Montclair+CA+91763" target="_blank" rel="noopener">4795 Holt Blvd,<br>Montclair, CA 91763</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span id="yr"></span> Purpose Driven REI. All rights reserved.</span>
+      <span>Southern California · Nationwide</span>
+    </div>
+    <p class="footer__disc">Purpose Driven REI provides education and proven strategies but does not guarantee specific investment outcomes. Success depends on individual effort and market conditions.</p>
+  </div>
+</footer>
+
+<!-- ================= STAY CONNECTED MODAL (GHL form embed) ================= -->
+<div class="pd-modal" id="pdcModal" role="dialog" aria-modal="true" aria-labelledby="pdcModalTitle">
+  <div class="pd-modal-card">
+    <button class="pd-modal-close" data-pd-close aria-label="Close">&times;</button>
+    <div class="meye">Purpose Driven REI &bull; The Community</div>
+    <h3 id="pdcModalTitle">Stay Connected.</h3>
+    <p>Join the community and be first to know when the next Zoom, live meetup, or networking event drops. <strong>Only when it matters. Unsubscribe anytime.</strong></p>
+    <div class="pd-form-embed">
+      <iframe
+        src="https://link.raisethebarcrm.com/widget/form/B1cBoTrEHpzsSL0Fhcrz"
+        style="width:100%;height:100%;border:none;border-radius:4px;background:transparent"
+        id="inline-B1cBoTrEHpzsSL0Fhcrz"
+        data-layout="{'id':'INLINE'}"
+        data-trigger-type="alwaysShow"
+        data-trigger-value=""
+        data-activation-type="alwaysActivated"
+        data-activation-value=""
+        data-deactivation-type="neverDeactivate"
+        data-deactivation-value=""
+        data-form-name="PDREI Community Signup"
+        data-height="1153"
+        data-layout-iframe-id="inline-B1cBoTrEHpzsSL0Fhcrz"
+        data-form-id="B1cBoTrEHpzsSL0Fhcrz"
+        title="PDREI Community Signup">
+      </iframe>
+    </div>
+    <div class="pd-modal-foot"><span>&check;</span> Zero spam &bull; Only when it matters</div>
+  </div>
+</div>
+
+</div>
+
+<script>
+(function(){
+  var yrEl=document.getElementById('yr'); if(yrEl){yrEl.textContent=new Date().getFullYear();}
+  /* nav: solid on scroll */
+  var nav=document.getElementById('nav');
+  function onScroll(){if(nav)nav.classList.toggle('solid',window.scrollY>40);}
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  /* mobile menu: relocate to <body> to escape GHL transformed wrappers */
+  var navToggle=document.getElementById('pdrei-navtoggle');
+  var menuEl=document.getElementById('pdrei-menu');
+  if(navToggle&&menuEl){
+    try{document.body.appendChild(navToggle);document.body.appendChild(menuEl);}catch(e){}
+    menuEl.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){navToggle.checked=false;});});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')navToggle.checked=false;});
+  }
+  /* button click acknowledgement */
+  document.querySelectorAll('.btn').forEach(function(b){
+    b.addEventListener('click',function(){b.classList.add('clicked');setTimeout(function(){b.classList.remove('clicked');},260);});
+  });
+  /* Stay Connected modal (relocate to <body> so it overlays GHL wrappers) */
+  var modal=document.getElementById('pdcModal');
+  if(modal){
+    try{document.body.appendChild(modal);}catch(e){}
+    var open=function(e){if(e)e.preventDefault();modal.classList.add('active');document.body.style.overflow='hidden';};
+    var close=function(){modal.classList.remove('active');document.body.style.overflow='';};
+    document.querySelectorAll('[data-pd-open]').forEach(function(b){b.addEventListener('click',open);});
+    document.querySelectorAll('[data-pd-close]').forEach(function(b){b.addEventListener('click',close);});
+    modal.addEventListener('click',function(e){if(e.target===modal)close();});
+    document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
+  }
+})();
+</script>
+<script src="https://link.raisethebarcrm.com/js/form_embed.js"></script>
